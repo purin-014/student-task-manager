@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STUDENT WORKSPACE</p>
+        <h1>จัดการงานของฉัน</h1>
+        <p class="subtitle">วางแผนงาน ติดตามกำหนดส่ง และทำงานให้เสร็จตามเวลา</p>
+      </div>
+      <div class="date-box" id="todayLabel">วันนี้</div>
+    </header>
+
+    <section class="stats" aria-label="สรุปงาน">
+      <article class="stat-card"><span>งานทั้งหมด</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>ยังไม่เสร็จ</span><strong id="pendingCount">0</strong></article>
+      <article class="stat-card"><span>เสร็จแล้ว</span><strong id="doneCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>เพิ่มรายการงาน</h2><p>กรอกรายละเอียดงานที่ได้รับมอบหมาย</p></div>
+      </div>
+      <form id="taskForm" class="task-form">
+        <label>ชื่องาน
+          <input id="taskTitle" type="text" placeholder="เช่น ทำรายงานบทที่ 1" required maxlength="80">
+        </label>
+        <label>ชื่อวิชา
+          <input id="taskSubject" type="text" placeholder="เช่น การเขียนโปรแกรม" maxlength="50">
+        </label>
+        <label>กำหนดส่ง
+          <input id="taskDate" type="date">
+        </label>
+        <button class="primary-btn" type="submit">+ เพิ่มงาน</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div><h2>รายการงาน</h2><p>จัดการสถานะงานของคุณได้ที่นี่</p></div>
+        <select id="filterSelect" aria-label="กรองรายการงาน">
+          <option value="all">งานทั้งหมด</option>
+          <option value="pending">ยังไม่เสร็จ</option>
+          <option value="done">เสร็จแล้ว</option>
+        </select>
+      </div>
+      <div id="taskList" class="task-list">
+        <p class="empty-state">ยังไม่มีรายการงาน ลองเพิ่มงานแรกของคุณได้เลย</p>
+      </div>
+    </section>
+    <footer>Student Task Manager · HTML / CSS / JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
