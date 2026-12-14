@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <p class="eyebrow">STUDENT WORKSPACE</p>
+            <h1>จัดการงานของฉัน</h1>
+            <p>วางแผนงาน ติดตามกำหนดส่ง และทำงานให้เสร็จตามเวลา</p>
+            <div id="todayLabel"></div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>งานทั้งหมด</span>
+                <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>ยังไม่เสร็จ</span>
+                <strong id="pendingCount">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>เสร็จแล้ว</span>
+                <strong id="doneCount">0</strong>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>เพิ่มรายการงาน</h2>
+
+            <form id="taskForm">
+                <label>ชื่องาน</label>
+                <input id="taskTitle" type="text"
+                    placeholder="เช่น ทำรายงานบทที่ 1" required>
+
+                <label>ชื่อวิชา</label>
+                <input id="taskSubject" type="text"
+                    placeholder="เช่น การเขียนโปรแกรม">
+
+                <label>กำหนดส่ง</label>
+                <input id="taskDate" type="date">
+
+                <button type="submit">+ เพิ่มงาน</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>รายการงาน</h2>
+
+            <select id="filterSelect">
+                <option value="all">งานทั้งหมด</option>
+                <option value="pending">ยังไม่เสร็จ</option>
+                <option value="done">เสร็จแล้ว</option>
+            </select>
+
+            <div id="taskList">
+                <p class="empty-state">
+                    ยังไม่มีรายการงาน
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            Student Task Manager
+        </footer>
+    </main>
+
+    <script src="../backend/script.js"></script>
+</body>
+</html>
